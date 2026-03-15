@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Maged — AI Training Specialist & Healthcare Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0B0F1A;
+    --bg-card: #111827;
+    --bg-card-hover: #1a2235;
+    --accent-teal: #2DD4BF;
+    --accent-amber: #F59E0B;
+    --accent-rose: #F43F5E;
+    --accent-blue: #3B82F6;
+    --accent-purple: #A78BFA;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --border: #1E293B;
+    --border-light: #334155;
+    --glow-teal: rgba(45, 212, 191, 0.15);
+    --glow-amber: rgba(245, 158, 11, 0.15);
+    --glow-rose: rgba(244, 63, 94, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── Navigation ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    backdrop-filter: blur(20px);
+    background: rgba(11, 15, 26, 0.8);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent-teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent-teal); }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(244, 63, 94, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent-teal);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--accent-teal);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .tag {
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    border: 1px solid;
+  }
+
+  .tag-teal { border-color: rgba(45,212,191,0.3); color: var(--accent-teal); background: rgba(45,212,191,0.08); }
+  .tag-amber { border-color: rgba(245,158,11,0.3); color: var(--accent-amber); background: rgba(245,158,11,0.08); }
+  .tag-rose { border-color: rgba(244,63,94,0.3); color: var(--accent-rose); background: rgba(244,63,94,0.08); }
+  .tag-blue { border-color: rgba(59,130,246,0.3); color: var(--accent-blue); background: rgba(59,130,246,0.08); }
+  .tag-purple { border-color: rgba(167,139,250,0.3); color: var(--accent-purple); background: rgba(167,139,250,0.08); }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    background: linear-gradient(135deg, var(--accent-teal), #14b8a6);
+    color: var(--bg-primary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(45, 212, 191, 0.3);
+  }
+
+  /* ── Sections ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-teal);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent-teal);
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Expertise Cards ── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .expertise-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .expertise-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+    transition: height 0.4s;
+  }
+
+  .expertise-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-light);
+  }
+
+  .card-ai::before { background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue)); }
+  .card-ai:hover { box-shadow: 0 8px 40px var(--glow-teal); }
+
+  .card-safety::before { background: linear-gradient(90deg, var(--accent-rose), var(--accent-amber)); }
+  .card-safety:hover { box-shadow: 0 8px 40px var(--glow-rose); }
+
+  .card-health::before { background: linear-gradient(90deg, var(--accent-amber), var(--accent-teal)); }
+  .card-health:hover { box-shadow: 0 8px 40px var(--glow-amber); }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-ai .card-icon { background: rgba(45,212,191,0.12); }
+  .card-safety .card-icon { background: rgba(244,63,94,0.12); }
+  .card-health .card-icon { background: rgba(245,158,11,0.12); }
+
+  .expertise-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .expertise-card p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .card-skills span {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── Experience Timeline ── */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-teal), var(--accent-rose), var(--accent-amber));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding: 1.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.3s;
+  }
+
+  .timeline-item:hover { border-color: var(--border-light); }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.85rem;
+    top: 2rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-teal);
+    background: var(--bg-primary);
+  }
+
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-teal);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-item h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-item h4 {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-item ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .timeline-item li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 300;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .timeline-item li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* ── Skills Matrix ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.3s;
+  }
+
+  .skill-item:hover { border-color: var(--border-light); }
+
+  .skill-bar-wrap {
+    flex: 1;
+  }
+
+  .skill-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .skill-name span { color: var(--text-muted); font-weight: 400; font-size: 0.78rem; }
+
+  .skill-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0;
+  }
+
+  .fill-teal { background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue)); }
+  .fill-rose { background: linear-gradient(90deg, var(--accent-rose), var(--accent-amber)); }
+  .fill-amber { background: linear-gradient(90deg, var(--accent-amber), var(--accent-teal)); }
+  .fill-purple { background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue)); }
+
+  /* ── Languages ── */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .lang-card {
+    text-align: center;
+    padding: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .lang-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .lang-card p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .lang-level {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .level-native { background: rgba(45,212,191,0.15); color: var(--accent-teal); }
+  .level-c2 { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+
+  /* ── Education ── */
+  .edu-card {
+    padding: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .edu-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: rgba(245,158,11,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .edu-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .edu-card p { color: var(--text-secondary); font-size: 0.9rem; }
+  .edu-card small { color: var(--text-muted); font-size: 0.8rem; }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 5rem 2rem 6rem;
+  }
+
+  .cta-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .cta-section p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    font-size: 1.05rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, var(--accent-teal), #14b8a6);
+    color: var(--bg-primary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(45, 212, 191, 0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border-light);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Availability Badge ── */
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--accent-teal);
+    margin-bottom: 2rem;
+  }
+
+  .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(45,212,191,0.4); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(45,212,191,0); }
+  }
+
+  /* ── Animations ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.75rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .timeline { padding-left: 2rem; }
+    .timeline-item::before { left: -2.35rem; }
+    .edu-card { flex-direction: column; text-align: center; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Ahmed<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="availability">
+      <div class="pulse"></div>
+      Available for remote work — 25–40 hrs/week
+    </div>
+    <div class="hero-eyebrow">AI Training Specialist · Healthcare Professional</div>
+    <h1>
+      Bridging <span class="highlight">Healthcare Expertise</span><br>
+      with AI Safety & Training
+    </h1>
+    <p class="hero-desc">
+      Multilingual AI specialist with nearly 2 years of experience in data annotation, RLHF, and adversarial testing — combined with a clinical healthcare background that brings rare domain depth to AI evaluation workflows.
+    </p>
+    <div class="hero-tags">
+      <span class="tag tag-teal">Data Annotation</span>
+      <span class="tag tag-teal">RLHF</span>
+      <span class="tag tag-rose">Red-Teaming</span>
+      <span class="tag tag-rose">Trust & Safety</span>
+      <span class="tag tag-amber">Healthcare Domain</span>
+      <span class="tag tag-blue">Arabic (Native)</span>
+      <span class="tag tag-purple">English (C2)</span>
+    </div>
+    <a href="#contact" class="hero-cta">Get in Touch ↓</a>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- Expertise -->
+<section id="expertise">
+  <div class="section-label">What I Bring</div>
+  <h2 class="section-title">Three Domains, One Specialist</h2>
+  <div class="expertise-grid">
+
+    <div class="expertise-card card-ai fade-in">
+      <div class="card-icon">🧠</div>
+      <h3>AI Training & Data Annotation</h3>
+      <p>
+        Nearly 2 years of hands-on experience in structured AI evaluation workflows. I apply complex rubrics to assess AI outputs for linguistic precision, factual accuracy, and cultural relevance — across text, image, and audio data types.
+      </p>
+      <div class="card-skills">
+        <span>RLHF</span>
+        <span>Rubric-Based Evaluation</span>
+        <span>Image Annotation</span>
+        <span>Audio Transcription</span>
+        <span>QA Review</span>
+        <span>Multi-Modal Data</span>
+      </div>
+    </div>
+
+    <div class="expertise-card card-safety fade-in">
+      <div class="card-icon">🛡️</div>
+      <h3>Red-Teaming & AI Safety</h3>
+      <p>
+        Experienced in adversarial testing of AI models — probing safety boundaries, identifying edge cases, and stress-testing outputs for policy compliance. Bilingual skills enable testing across Arabic and English contexts.
+      </p>
+      <div class="card-skills">
+        <span>Adversarial Testing</span>
+        <span>Safety Annotation</span>
+        <span>Edge Case Detection</span>
+        <span>Policy Compliance</span>
+        <span>Trust & Safety</span>
+        <span>Bilingual Probing</span>
+      </div>
+    </div>
+
+    <div class="expertise-card card-health fade-in">
+      <div class="card-icon">⚕️</div>
+      <h3>Healthcare Domain Expertise</h3>
+      <p>
+        Bachelor's degree in Physical Therapy with clinical practice experience. This healthcare background provides deep understanding of medical terminology, patient safety principles, and clinical reasoning — invaluable for medical AI evaluation.
+      </p>
+      <div class="card-skills">
+        <span>Medical Terminology</span>
+        <span>Clinical Reasoning</span>
+        <span>Patient Documentation</span>
+        <span>Treatment Planning</span>
+        <span>Health Informatics</span>
+        <span>Bilingual Medical Comm.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-label">Track Record</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-date">2023 — Present</div>
+      <h3>Arabic Language Specialist / AI Trainer</h3>
+      <h4>Independent Contractor · Remote — Various AI Research Projects</h4>
+      <ul>
+        <li>Recorded and transcribed Arabic audio phrases across diverse devices, ensuring authentic linguistic representation</li>
+        <li>Reviewed and QA'd transcriptions for accuracy, clarity, and completeness across large datasets</li>
+        <li>Applied complex rubrics consistently to evaluate AI outputs for linguistic precision and cultural relevance</li>
+        <li>Conducted RLHF tasks and adversarial testing, leveraging bilingual skills to identify edge cases and probe safety boundaries</li>
+        <li>Performed large-scale image annotation and visual data labeling across varied data types</li>
+        <li>Collaborated with global teams, communicating effectively in English to align on project requirements</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-date">2023 — Present</div>
+      <h3>Physical Therapist</h3>
+      <h4>Healthcare Practice · Alexandria, Egypt</h4>
+      <ul>
+        <li>Maintained precise documentation of patient records with rigorous accuracy and consistency</li>
+        <li>Communicated complex medical concepts clearly in Arabic and English for diverse patient populations</li>
+        <li>Designed individualized treatment plans using analytical reasoning and evidence-based problem-solving</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Skills & Proficiencies</h2>
+  <div class="skills-grid">
+
+    <div class="skill-item fade-in">
+      <div class="skill-bar-wrap">
+        <div class="skill-name">Data Annotation & Labeling <span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-fill fill-teal" data-width="92%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-item fade-in">
+      <div class="skill-bar-wrap">
+        <div class="skill-name">RLHF & AI Evaluation <span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-fill fill-teal" data-width="88%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-item fade-in">
+      <div class="skill-bar-wrap">
+        <div class="skill-name">Red-Teaming & Safety Testing <span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-fill fill-rose" data-width="82%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-item fade-in">
+      <div class="skill-bar-wrap">
+        <div class="skill-name">Audio Transcription & QA <span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-fill fill-purple" data-width="90%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-item fade-in">
+      <div class="skill-bar-wrap">
+        <div class="skill-name">Medical Terminology <span>Domain Expert</span></div>
+        <div class="skill-bar"><div class="skill-fill fill-amber" data-width="95%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-item fade-in">
+      <div class="skill-bar-wrap">
+        <div class="skill-name">Cross-Cultural Communication <span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-fill fill-purple" data-width="90%"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Languages -->
+  <div class="lang-grid">
+    <div class="lang-card fade-in">
+      <h3>العربية</h3>
+      <p>Arabic</p>
+      <span class="lang-level level-native">Native Speaker</span>
+    </div>
+    <div class="lang-card fade-in">
+      <h3>English</h3>
+      <p>English</p>
+      <span class="lang-level level-c2">C2 Proficiency</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Education -->
+<section>
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-card fade-in">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <h3>Bachelor's Degree in Physical Therapy</h3>
+      <p>Pharos University in Alexandria (P.U.A)</p>
+      <small>5-year healthcare program · Clinical practice & medical sciences</small>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <h2>Let's Work Together</h2>
+  <p>
+    Available for remote AI training, data annotation, red-teaming, and healthcare AI evaluation roles.<br>
+    Flexible schedule · 25–40 hours per week · Ready to start immediately.
+  </p>
+  <div class="cta-buttons">
+    <a href="mailto:Ahmedmaged781@gmail.com" class="btn-primary">✉ Send an Email</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ahmed Maged · Built with purpose.</p>
+</footer>
+
+<script>
+  // Scroll-based fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, index * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Animate skill bars when visible
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fill = entry.target;
+        fill.style.width = fill.dataset.width;
+        skillObserver.unobserve(fill);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.skill-fill').forEach(el => skillObserver.observe(el));
+</script>
+</body>
+</html>
